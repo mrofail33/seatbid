@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141418">
+<meta name="description" content="Seatbid is a fairer way to buy and sell tickets — concerts, sports, theatre, comedy and festivals. Seller applications are open. Join the launch list; purchases and bidding open later.">
+<title>Seatbid — Your seat. Your price.</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Seatbid"><meta property="og:title" content="Seatbid — Your seat. Your price."><meta property="og:description" content="A fairer way to buy and sell tickets for concerts, sports, theatre, comedy and festivals. Seller applications are open — join the launch list."><meta property="og:url" content="https://seatbid-world.mrofail33.chatgpt.site/"><meta property="og:image" content="https://seatbid-world.mrofail33.chatgpt.site/brand/seatbid-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Seatbid logo with the line Your next seat. Your price. Concerts, sports, theatre, comedy and festivals."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://seatbid-world.mrofail33.chatgpt.site/brand/seatbid-share.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#141418; --black-2:#1d1d24; --black-3:#2b2b35; --night:#0c0c10;
+  --pink:#ff4d94; --pink-deep:#d61f69; --pink-pale:#ffe5ef;
+  --white:#faf8fa; --card:#ffffff; --gray:#65616b; --gray-lt:#aaa5b1; --line:#ece6ec;
+  --sans:'Bricolage Grotesque',system-ui,sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --r:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+svg{display:block}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.mono{font:700 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 26px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;border:1.5px solid transparent;transition:transform .2s,box-shadow .25s,background .2s,color .2s;cursor:pointer;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn-pink{background:var(--pink);color:var(--black)}
+.btn-pink:hover{box-shadow:0 12px 34px -8px rgba(255,77,148,.75)}
+.btn-line{border-color:rgba(250,248,250,.3);color:var(--white)}
+.btn-line:hover{border-color:var(--white);background:rgba(250,248,250,.06)}
+.btn-black{background:var(--black);color:var(--white)}
+.btn-black:hover{box-shadow:0 12px 30px -10px rgba(20,20,24,.6)}
+.arrow{transition:transform .2s}
+.btn:hover .arrow{transform:translateX(4px)}
+
+/* strip + nav */
+.strip{background:var(--pink);color:var(--black);font:700 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:10px 16px;text-align:center}
+.strip b{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--black);margin-right:9px;vertical-align:1px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.2}}
+.nav{position:sticky;top:0;z-index:50;background:rgba(20,20,24,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{display:block;height:32px;width:auto}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{color:rgba(250,248,250,.7);text-decoration:none;font-weight:600;font-size:15px}
+.nav-links a:hover{color:var(--pink)}
+.nav .btn{padding:12px 18px;font-size:14px;gap:0}
+
+/* hero */
+.hero{background:var(--black);color:var(--white);position:relative;overflow:hidden;padding:64px 0 110px}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:900px;height:900px;background:radial-gradient(closest-side,rgba(255,77,148,.22),transparent 70%);filter:blur(10px);animation:drift 14s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 64px;mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+@keyframes drift{to{transform:translate(-120px,80px) scale(1.1)}}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.02fr;gap:36px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:12px;padding:9px 16px 9px 10px;border-radius:99px;background:rgba(255,77,148,.12);border:1px solid rgba(255,77,148,.35);color:var(--pink);font:700 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.kicker span{background:var(--pink);color:var(--black);padding:5px 8px;border-radius:99px}
+.hero h1{font:800 clamp(60px,8.6vw,128px)/.9 var(--sans);letter-spacing:-.055em;margin:26px 0 26px}
+.hero h1 .it{display:block;color:var(--pink);font-size:1.1em;line-height:.86;letter-spacing:-.03em}
+.hero .lead{max-width:480px;color:rgba(250,248,250,.74);font-size:19px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.chips-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.chips-row span{font:600 13px/1 var(--sans);padding:9px 14px;border-radius:99px;border:1px solid rgba(250,248,250,.16);color:rgba(250,248,250,.75)}
+
+/* venue */
+.venue{position:relative}
+.venue-stage{position:relative;aspect-ratio:600/460}
+.venue svg{width:100%;height:100%;overflow:visible}
+.seat{fill:var(--black-3);transition:fill .35s}
+.seat.alt{fill:#24242d}
+.seat:hover{fill:var(--white);cursor:pointer}
+.seat.ping{animation:ping 1.9s ease-out}
+@keyframes ping{0%,55%{fill:var(--pink)}100%{fill:var(--black-3)}}
+.seat.mine{fill:var(--pink)}
+.halo{fill:none;stroke:var(--pink);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:halo 2.2s ease-out infinite}
+@keyframes halo{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(5)}}
+.scene{opacity:0;transition:opacity .7s ease}
+.scene.on{opacity:1}
+.ln{fill:none;stroke:rgba(250,248,250,.32);stroke-width:1.5}
+.beam{fill:url(#beam);transform-origin:50% 0;transform-box:fill-box;animation:sweep 4s ease-in-out infinite alternate}
+.beam.b2{animation-delay:-2s}
+@keyframes sweep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.crowd circle{fill:rgba(255,77,148,.55);animation:bob .9s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2.5px)}}
+.tag{position:absolute;transform:translate(-50%,calc(-100% - 18px));background:var(--white);color:var(--black);border-radius:16px;padding:11px 15px;font:700 11.5px/1.4 var(--mono);white-space:nowrap;box-shadow:0 20px 44px -14px rgba(0,0,0,.6);pointer-events:none;transition:left .25s,top .25s}
+.tag::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.tag small{display:block;font-weight:500;color:var(--gray);letter-spacing:.03em}
+.tag .price{font:800 23px/1 var(--sans);color:var(--pink-deep);letter-spacing:-.03em}
+.tag .cursor{display:inline-block;width:2px;height:19px;background:var(--pink);margin-left:2px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+.tag.hover{background:var(--pink)}
+.tag.hover small{color:#4a1630}
+.modes{display:flex;justify-content:center;gap:6px;margin-top:26px;flex-wrap:wrap}
+.modes button{font:600 13px/1 var(--sans);padding:10px 15px;border-radius:99px;border:1px solid rgba(250,248,250,.16);background:transparent;color:rgba(250,248,250,.65);cursor:pointer;transition:all .25s}
+.modes button[aria-pressed=true]{background:var(--white);color:var(--black);border-color:var(--white)}
+.venue-cap{text-align:center;margin-top:14px;font:500 10.5px/1 var(--mono);color:rgba(250,248,250,.38);letter-spacing:.1em;text-transform:uppercase}
+.badge{position:absolute;right:-6px;top:-16px;width:118px;height:118px;z-index:2}
+.badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.badge text{font:700 10.5px var(--mono);letter-spacing:.2em;fill:var(--white);text-transform:uppercase}
+.badge::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:var(--pink);font-size:26px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* marquee */
+.marquee-clip{overflow:hidden;margin-top:-30px;padding:30px 0 10px;position:relative;z-index:3;background:linear-gradient(var(--black) 50%,var(--white) 50%)}
+.marquee{background:var(--pink);color:var(--black);overflow:hidden;transform:rotate(-1.6deg);margin:0 -20px;border-block:2px solid var(--black)}
+.marquee-track{display:flex;width:max-content;animation:scroll 38s linear infinite}
+.marquee span{font:800 34px/1 var(--sans);letter-spacing:-.03em;padding:18px 20px;display:flex;align-items:center;gap:40px;white-space:nowrap}
+.marquee span:nth-child(even){font:italic 400 40px/1 var(--serif);letter-spacing:0}
+.marquee span::after{content:"✦";font:400 20px/1 var(--sans)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:120px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.head h2{font:800 clamp(44px,6vw,86px)/.94 var(--sans);letter-spacing:-.05em;max-width:800px}
+.head h2 .it{color:var(--pink-deep);font-size:1.08em}
+.head p{max-width:380px;color:var(--gray)}
+.head .mono{color:var(--pink-deep);display:block;margin-bottom:18px}
+
+/* category posters */
+.posters{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;gap:16px}
+.poster{position:relative;border-radius:var(--r);overflow:hidden;padding:26px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.poster:hover{transform:translateY(-6px) rotate(-.4deg)}
+.poster h3{font:800 44px/.92 var(--sans);letter-spacing:-.05em;position:relative}
+.poster h3 .it{font-size:1.1em}
+.poster .mono{position:relative;display:flex;justify-content:space-between}
+.poster::before{content:"";position:absolute;inset:0;z-index:-1;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.poster:hover::before{transform:scale(1.08)}
+.p-concert{grid-column:span 2;grid-row:span 2;background:var(--black);color:var(--white)}
+.p-concert::before{background:repeating-radial-gradient(circle at 70% 115%,transparent 0 22px,rgba(255,77,148,.5) 23px 24px),radial-gradient(circle at 70% 115%,rgba(255,77,148,.45),transparent 55%)}
+.p-concert h3{font-size:clamp(64px,7vw,104px)}
+.p-concert .mono{color:var(--pink)}
+.p-sports{grid-column:span 2;background:var(--pink-pale)}
+.p-sports::before{background:linear-gradient(var(--pink-deep),var(--pink-deep)) 50% 0/2px 100% no-repeat,radial-gradient(circle at 50% 50%,transparent 46px,var(--pink-deep) 47px 48px,transparent 49px),linear-gradient(90deg,transparent 22px,var(--pink-deep) 22px 24px,transparent 24px calc(100% - 24px),var(--pink-deep) calc(100% - 24px) calc(100% - 22px),transparent 0);opacity:.28}
+.p-sports .mono{color:var(--pink-deep)}
+.p-theatre{background:var(--pink-deep);color:var(--white)}
+.p-theatre::before{background:radial-gradient(120% 70% at 50% 0,transparent 58%,rgba(0,0,0,.25) 59%),repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 6px,transparent 6px 22px)}
+.p-festival{background:var(--pink);color:var(--black)}
+.p-festival::before{background:repeating-conic-gradient(from 0deg at 50% 120%,rgba(20,20,24,.14) 0 6deg,transparent 6deg 14deg);animation:spin 60s linear infinite;inset:-50%}
+.p-comedy{background:var(--card);border:1px solid var(--line)}
+.p-comedy::before{content:"ha";font:italic 400 220px/1 var(--serif);color:var(--pink-pale);inset:auto -10px -60px auto;display:block}
+.p-comedy .mono{color:var(--pink-deep)}
+.p-more{grid-column:span 3;background:var(--black-2);color:var(--white)}
+.p-more::before{background:radial-gradient(rgba(255,77,148,.35) 1.5px,transparent 2px) 0 0/18px 18px}
+.p-more .mono{color:var(--pink)}
+.p-more p{color:var(--gray-lt);max-width:340px;position:relative;font-size:15px}
+.poster-note{margin-top:18px;font-size:13.5px;color:var(--gray)}
+
+/* tickets */
+.tickets-sec{background:var(--pink-pale)}
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ticket{--h:16px;background:var(--card);border-radius:var(--r);display:flex;flex-direction:column;min-height:430px;transition:transform .45s cubic-bezier(.2,.8,.2,1);
+  -webkit-mask:radial-gradient(circle at 0 calc(100% - 96px),#0000 var(--h),#000 calc(var(--h) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - 96px),#0000 var(--h),#000 calc(var(--h) + .5px)) right/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 calc(100% - 96px),#0000 var(--h),#000 calc(var(--h) + .5px)) left/51% 100% no-repeat,radial-gradient(circle at 100% calc(100% - 96px),#0000 var(--h),#000 calc(var(--h) + .5px)) right/51% 100% no-repeat}
+.ticket:nth-child(1){transform:rotate(-2.2deg)}
+.ticket:nth-child(2){transform:rotate(1.4deg) translateY(18px)}
+.ticket:nth-child(3){transform:rotate(-1deg)}
+.ticket:hover{transform:rotate(0) translateY(-8px)}
+.t-main{padding:30px 28px;flex:1;display:flex;flex-direction:column}
+.t-main .mono{color:var(--gray);display:flex;justify-content:space-between}
+.ticket h3{font:800 50px/.9 var(--sans);letter-spacing:-.05em;margin:auto 0 14px}
+.ticket h3 .it{font-size:1.12em}
+.ticket p{color:var(--gray);font-size:15.5px}
+.t-stub{height:96px;border-top:2px dashed var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.t-stub .barcode{width:120px;height:38px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 6px,transparent 6px 9px,currentColor 9px 12px,transparent 12px 14px);opacity:.75}
+.stamp{font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;border:1.5px solid currentColor;color:var(--pink-deep);padding:7px 10px;border-radius:6px;transform:rotate(-5deg)}
+.ticket.dark{background:var(--black);color:var(--white)}
+.ticket.dark p,.ticket.dark .t-main .mono{color:var(--gray-lt)}
+.ticket.dark .t-stub{border-color:rgba(255,255,255,.14)}
+.ticket.dark .stamp{color:var(--pink)}
+.ticket.pink{background:var(--pink)}
+.ticket.pink p,.ticket.pink .t-main .mono{color:#4a1630}
+.ticket.pink .t-stub{border-color:rgba(20,20,24,.2)}
+.ticket.pink .stamp{color:var(--black)}
+
+/* LED board */
+.led-sec{background:var(--night);color:var(--white);position:relative;overflow:hidden}
+.led-sec .head h2 .it{color:var(--pink)}
+.led-sec .head p{color:var(--gray-lt)}
+.led-sec .head .mono{color:var(--pink)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cell{position:relative;border-radius:var(--r);padding:30px 28px;background:#121218;border:1px solid #23232c;overflow:hidden}
+.cell::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,77,148,.13) 1.3px,transparent 1.6px) 0 0/10px 10px;pointer-events:none}
+.cell .lbl{position:relative;font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pink);display:flex;justify-content:space-between}
+.cell .lbl i{font-style:normal;color:var(--gray-lt)}
+.big{position:relative;font:800 clamp(96px,11vw,150px)/1 var(--sans);letter-spacing:-.06em;margin:22px 0 14px;color:var(--white);text-shadow:0 0 28px rgba(255,77,148,.55),0 0 2px rgba(255,255,255,.6)}
+.big small{font-size:.55em;color:var(--pink)}
+.cell p{position:relative;color:var(--gray-lt);font-size:15px}
+.flicker{animation:flick 5s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.4}95%{opacity:1}96%{opacity:.6}}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.panel{background:var(--card);border-radius:30px;padding:40px;border:1px solid var(--line)}
+.field{margin-bottom:30px}
+.field label,.field .label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:16px}
+.field output{font:800 46px/1 var(--sans);letter-spacing:-.05em;color:var(--black)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--pink) var(--p,20%),var(--line) var(--p,20%));cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--white);border:5px solid var(--black);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--white);border:5px solid var(--black)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:64px;padding:13px 10px;border-radius:14px;border:1.5px solid var(--line);background:transparent;font:600 15px/1 var(--sans);cursor:pointer;color:var(--black);transition:all .2s}
+.seg button[aria-pressed=true]{background:var(--black);color:var(--white);border-color:var(--black)}
+.rows{border-top:2px dashed var(--line);padding-top:22px}
+.rows div{display:flex;justify-content:space-between;padding:8px 0;color:var(--gray)}
+.rows div b{color:var(--black);font-family:var(--mono)}
+.rows .total{margin-top:8px;padding-top:16px;border-top:1px solid var(--line);color:var(--black);font-weight:600;align-items:baseline}
+.rows .total b{font:800 50px/1 var(--sans);letter-spacing:-.05em;color:var(--pink-deep)}
+.fine{font-size:13px;color:var(--gray);margin-top:18px}
+.big-ticket{background:var(--black);color:var(--white);border-radius:30px;padding:40px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.big-ticket::before{content:"";position:absolute;width:520px;height:520px;right:-200px;bottom:-240px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,77,148,.5),transparent);filter:blur(6px)}
+.bt-top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.bt-top .logo img{height:26px}
+.bt-event{position:relative;margin-top:34px;font:400 clamp(40px,4.4vw,58px)/.95 var(--serif);font-style:italic}
+.bt-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0;border-block:2px dashed rgba(250,248,250,.14);padding:24px 0}
+.bt-grid small{display:block;font:700 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gray-lt);margin-bottom:8px}
+.bt-grid strong{font:800 30px/1 var(--sans);letter-spacing:-.04em}
+.bt-price{margin-top:auto;position:relative}
+.bt-price small{font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+.bt-price strong{display:block;font:800 clamp(64px,7.4vw,100px)/.9 var(--sans);letter-spacing:-.06em;margin-top:10px}
+
+/* founders */
+.founders{background:var(--pink);position:relative;overflow:hidden}
+.founders::before{content:"SELL";position:absolute;right:-40px;top:20px;font:800 clamp(200px,30vw,420px)/.8 var(--sans);letter-spacing:-.08em;color:rgba(20,20,24,.07)}
+.founders .wrap{position:relative}
+.founders .head h2 .it{color:var(--black)}
+.founders .head p{color:#4a1630}
+.founders .head .mono{color:var(--black)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:rgba(250,248,250,.92);border-radius:var(--r);padding:30px 28px;counter-increment:s}
+.steps{counter-reset:s}
+.step::before{content:counter(s,decimal-leading-zero);font:italic 400 64px/1 var(--serif);color:var(--pink-deep);display:block;margin-bottom:22px}
+.step h3{font:800 28px/1.02 var(--sans);letter-spacing:-.04em;margin-bottom:10px}
+.step p{color:var(--gray);font-size:15.5px}
+.founders .cta-row{margin-top:48px}
+.founders .btn-line{color:var(--black);border-color:rgba(20,20,24,.35)}
+.founders .btn-line:hover{background:rgba(20,20,24,.06);border-color:var(--black)}
+
+/* status */
+.status-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.status-grid h2{font:800 clamp(44px,5.6vw,78px)/.94 var(--sans);letter-spacing:-.05em}
+.status-grid h2 .it{color:var(--pink-deep)}
+.status-grid .intro p{color:var(--gray);margin-top:22px;max-width:380px}
+.timeline{list-style:none}
+.timeline li{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.timeline li:first-child{border-top:1px solid var(--line)}
+.dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--mono);border:1.5px solid var(--line);color:var(--gray)}
+.live .dot{background:var(--black);border-color:var(--black);color:var(--pink)}
+.timeline h4{font:800 23px/1.05 var(--sans);letter-spacing:-.035em}
+.timeline p{font-size:14.5px;color:var(--gray)}
+.pill{font:700 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-radius:99px;background:#f1edf1;color:var(--gray);white-space:nowrap}
+.live .pill{background:var(--pink);color:var(--black)}
+
+/* faq */
+.faq-sec{padding-top:0}
+.faq{border-top:2px solid var(--black)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font:800 clamp(22px,2.8vw,32px)/1.08 var(--sans);letter-spacing:-.04em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--black);display:grid;place-items:center;font:400 26px/1 var(--sans);transition:transform .25s,background .25s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--pink);border-color:var(--pink)}
+.faq details p{padding:0 60px 28px 0;color:var(--gray);max-width:760px}
+.faq a{color:var(--pink-deep)}
+
+/* final */
+.final{background:var(--black);color:var(--white);text-align:center;position:relative;overflow:hidden;padding:150px 0}
+.final::before{content:"";position:absolute;left:50%;top:100%;width:1400px;height:1400px;transform:translate(-50%,-50%);border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 38px,rgba(255,77,148,.16) 39px 40px),radial-gradient(closest-side,rgba(255,77,148,.35),transparent 60%)}
+.final .wrap{position:relative}
+.final h2{font:800 clamp(64px,11vw,176px)/.86 var(--sans);letter-spacing:-.065em}
+.final h2 .it{color:var(--pink);display:block;font-size:1.08em;letter-spacing:-.03em}
+.final p{max-width:520px;margin:30px auto 0;color:rgba(250,248,250,.72)}
+.final .cta-row{justify-content:center}
+
+footer{background:var(--night);color:var(--gray-lt);padding:60px 0 40px;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer h5{font:700 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--white);margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--pink)}
+footer .legal{grid-column:1/-1;border-top:1px solid rgba(250,248,250,.1);padding-top:26px;font-size:12.5px;line-height:1.6}
+footer .logo{margin-bottom:14px}
+footer .tagline{font:italic 400 24px/1.2 var(--serif);color:var(--white)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .ticket.rv.in:nth-child(1){transform:rotate(-2.2deg)}
+.js .ticket.rv.in:nth-child(2){transform:rotate(1.4deg) translateY(18px)}
+.js .ticket.rv.in:nth-child(3){transform:rotate(-1deg)}
+.js .ticket.rv.in:hover{transform:rotate(0) translateY(-8px)}
+
+@media (max-width:1020px){
+  .hero .wrap,.calc,.status-grid{grid-template-columns:1fr}
+  .hero{padding:48px 0 90px}
+  .venue{max-width:640px;margin:20px auto 0;width:100%}
+  .posters{grid-template-columns:repeat(2,1fr)}
+  .tickets,.board,.steps{grid-template-columns:1fr}
+  .tickets{gap:22px;max-width:520px;margin-inline:auto}
+  .ticket{min-height:360px}
+  .nav-links{display:none}
+  footer .wrap{grid-template-columns:1fr 1fr}
+  footer .wrap>div:first-child{grid-column:1/-1}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  section{padding:84px 0}
+  .strip{font-size:10px}
+  .nav .btn .long{display:none}
+  .cta-row .btn{flex:1 1 100%}
+  .badge{width:86px;height:86px;right:0;top:-30px}
+  .badge text{font-size:9.5px}
+  .posters{grid-template-columns:1fr;grid-auto-rows:auto}
+  .poster{grid-column:auto!important;grid-row:auto!important;min-height:210px}
+  .p-concert{min-height:300px}
+  .panel,.big-ticket{padding:28px 22px}
+  .bt-grid strong{font-size:24px}
+  .timeline li{grid-template-columns:44px 1fr}
+  .timeline .pill{grid-column:2;justify-self:start}
+  .faq details p{padding-right:0}
+  .tag{font-size:10px;padding:8px 10px}
+  .tag .price{font-size:18px}
+  .marquee span{font-size:26px;padding:14px 16px;gap:30px}
+  .marquee span:nth-child(even){font-size:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="strip"><b></b>Pre-launch · Seller applications open · Purchases &amp; bidding open later</div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="../brand/seatbid-logo.svg" alt="seatbid" width="117" height="32"></a>
+    <ul class="nav-links">
+      <li><a href="#events">Events</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#calc">Sell</a></li>
+      <li><a href="#status">Launch status</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-pink" href="../marketplace/index.html#waitlist">Join<span class="long">&nbsp;the launch list</span></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="rv">
+      <span class="kicker"><span>New</span>Every stage. Every stadium.</span>
+      <h1>Your next seat.<span class="it">Your price.</span></h1>
+      <p class="lead">A fairer way to buy and sell tickets — concerts, sports, theatre, comedy and festivals. Buy outright, place a bid, or make an offer. No platform fee for fans.</p>
+      <div class="cta-row">
+        <a class="btn btn-pink" href="../marketplace/index.html#waitlist">Join the launch list <span class="arrow">→</span></a>
+        <a class="btn btn-line" href="../marketplace/index.html#seller">Apply to sell tickets</a>
+      </div>
+      <div class="chips-row" aria-label="Event types">
+        <span>Concerts</span><span>Sports</span><span>Theatre</span><span>Comedy</span><span>Festivals</span><span>+ more</span>
+      </div>
+    </div>
+    <div class="venue rv">
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ" textLength="286" lengthAdjust="spacing">Pre-launch · Sellers wanted · </textPath></text></svg>
+      </div>
+      <div class="venue-stage" id="venue" aria-hidden="true">
+        <svg id="venue-svg" viewBox="0 0 600 460">
+          <defs>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d94" stop-opacity=".55"/><stop offset="1" stop-color="#ff4d94" stop-opacity="0"/></linearGradient>
+          </defs>
+          <g id="scenes"></g>
+        </svg>
+        <div class="tag" id="tag"></div>
+      </div>
+      <div class="modes" role="group" aria-label="Venue preview">
+        <button type="button" data-mode="concert" aria-pressed="true">Concert</button>
+        <button type="button" data-mode="football" aria-pressed="false">Football</button>
+        <button type="button" data-mode="court" aria-pressed="false">Basketball</button>
+        <button type="button" data-mode="theatre" aria-pressed="false">Theatre</button>
+      </div>
+      <p class="venue-cap">Illustration · not live inventory</p>
+    </div>
+  </div>
+</header>
+
+<div class="marquee-clip"><div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div></div>
+
+<section id="events">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="mono">One marketplace</span><h2>Whatever gets you <span class="it">out the door.</span></h2></div>
+      <p>From the front row to the cheap seats — Seatbid is being built for every kind of live event, all in one place.</p>
+    </div>
+    <div class="posters">
+      <article class="poster p-concert rv"><span class="mono"><span>01</span><span>Live music</span></span><h3>Con&shy;certs</h3></article>
+      <article class="poster p-sports rv"><span class="mono"><span>02</span><span>Matchday</span></span><h3>Sports</h3></article>
+      <article class="poster p-theatre rv"><span class="mono"><span>03</span><span>Curtain up</span></span><h3><span class="it">Theatre</span></h3></article>
+      <article class="poster p-festival rv"><span class="mono"><span>04</span><span>All weekend</span></span><h3>Festi&shy;vals</h3></article>
+      <article class="poster p-comedy rv"><span class="mono"><span>05</span><span>Stand-up</span></span><h3>Comedy</h3></article>
+      <article class="poster p-more rv"><span class="mono"><span>06</span><span>And more</span></span><div><h3>Family, <span class="it">shows</span> &amp; events</h3><p>If it has a seat and a ticket, it belongs here.</p></div></article>
+    </div>
+    <p class="poster-note rv">Event categories are planned for launch. Listings are seller-submitted and reviewed before they can be browsed.</p>
+  </div>
+</section>
+
+<section class="tickets-sec" id="how">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="mono">Three ways in</span><h2>Pick how you <span class="it">play it.</span></h2></div>
+      <p>Every listing spells out section, row, exact seats and any restrictions. Choose how you want to deal when sales open.</p>
+    </div>
+    <div class="tickets">
+      <article class="ticket rv">
+        <div class="t-main"><span class="mono"><span>No. 01</span><span>Admit one</span></span><h3>Buy <span class="it">now.</span></h3><p>See the seller's price and the seats. Taxes shown before checkout — no buyer fee stacked on top.</p></div>
+        <div class="t-stub"><span class="stamp">Planned</span><span class="barcode"></span></div>
+      </article>
+      <article class="ticket dark rv">
+        <div class="t-main"><span class="mono"><span>No. 02</span><span>Your bid</span></span><h3>Place a <span class="it">bid.</span></h3><p>Timed auctions on a server clock. A late bid adds two minutes, so nobody gets sniped at the buzzer.</p></div>
+        <div class="t-stub"><span class="stamp">Planned</span><span class="barcode"></span></div>
+      </article>
+      <article class="ticket pink rv">
+        <div class="t-main"><span class="mono"><span>No. 03</span><span>Your price</span></span><h3>Make an <span class="it">offer.</span></h3><p>Name your number. Sellers accept, decline or counter — and every offer has a clear expiry.</p></div>
+        <div class="t-stub"><span class="stamp">Planned</span><span class="barcode"></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="led-sec" id="fees">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="mono">Up in lights</span><h2>Fees so simple they fit <span class="it">on a marquee.</span></h2></div>
+      <p>Planned pricing. Sellers only pay when they get paid — see the payout preview below. Applicable taxes are always shown before you commit.</p>
+    </div>
+    <div class="board">
+      <div class="cell rv"><div class="lbl">Fans <i>Buyer fee</i></div><div class="big flicker">0<small>%</small></div><p>No platform fee for buyers. The price you see is the ticket price, plus any legally required tax.</p></div>
+      <div class="cell rv"><div class="lbl">Bidders <i>To bid or offer</i></div><div class="big"><small>$</small>0</div><p>Placing a bid or making an offer costs nothing. You only pay if you win or your offer is accepted.</p></div>
+      <div class="cell rv"><div class="lbl">Sellers <i>To list</i></div><div class="big"><small>$</small>0</div><p>Listing is free. No subscriptions, no upfront costs — nothing is owed unless your tickets sell.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="mono">Seller payout preview</span><h2>Set the price. <span class="it">Keep the rest.</span></h2></div>
+      <p>Drag to see what a sale would pay out under the planned 13% commission.</p>
+    </div>
+    <div class="calc">
+      <div class="panel rv">
+        <div class="field">
+          <span class="label">Event type</span>
+          <div class="seg" role="group" aria-label="Event type" id="etype">
+            <button type="button" data-e="concert" aria-pressed="true">Concert</button>
+            <button type="button" data-e="sports" aria-pressed="false">Sports</button>
+            <button type="button" data-e="theatre" aria-pressed="false">Theatre</button>
+            <button type="button" data-e="comedy" aria-pressed="false">Comedy</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="price">Price per ticket <output id="price-out">$120</output></label>
+          <input type="range" id="price" min="20" max="600" step="5" value="120">
+        </div>
+        <div class="field">
+          <span class="label">Tickets in the group</span>
+          <div class="seg" role="group" aria-label="Tickets in the group" id="qty">
+            <button type="button" data-q="1" aria-pressed="false">1</button>
+            <button type="button" data-q="2" aria-pressed="true">2</button>
+            <button type="button" data-q="3" aria-pressed="false">3</button>
+            <button type="button" data-q="4" aria-pressed="false">4</button>
+          </div>
+        </div>
+        <div class="rows">
+          <div>Group subtotal <b id="sub">$240.00</b></div>
+          <div>Seatbid commission (13%) <b id="com">−$31.20</b></div>
+          <div class="total">You'd receive <b id="pay">$208.80</b></div>
+        </div>
+        <p class="fine">Illustrative USD example. Planned terms; a provisional minimum commission may apply, and final terms are shown before you list. Payouts are not enabled yet.</p>
+      </div>
+      <div class="big-ticket rv" aria-hidden="true">
+        <div class="bt-top"><span class="logo"><img src="../brand/seatbid-logo.svg" alt="" width="95" height="26"></span><span class="mono" style="color:var(--pink)">Example</span></div>
+        <div class="bt-event" id="bt-event">Arena concert</div>
+        <div class="bt-grid">
+          <div><small id="bt-sec-l">Section</small><strong id="bt-sec">Floor A</strong></div>
+          <div><small>Row</small><strong id="bt-row">12</strong></div>
+          <div><small>Seats</small><strong id="bt-seats">7–8</strong></div>
+        </div>
+        <div class="bt-price"><small>Listed at</small><strong id="bt-price">$240</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="founders" id="sell">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="mono">Founding sellers wanted</span><h2>Got tickets? <span class="it">Get in early.</span></h2></div>
+      <p>Season-ticket holders, gig-goers, theatre regulars — we're looking for the first sellers on Seatbid. Apply now and be ready the day sales open.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Apply to sell</h3><p>Sign in and tell us about yourself and the kinds of events you hold tickets for. It takes a couple of minutes.</p></div>
+      <div class="step rv"><h3>Submit your tickets</h3><p>Add the event, venue, section, row, exact seats and any restrictions. Our team reviews every listing for accuracy.</p></div>
+      <div class="step rv"><h3>Go live at launch</h3><p>When payments and verification are ready, reviewed listings open to buy, bid on and make offers.</p></div>
+    </div>
+    <div class="cta-row rv">
+      <a class="btn btn-black" href="../marketplace/index.html#seller">Become a founding seller <span class="arrow">→</span></a>
+      <a class="btn btn-line" href="mailto:seatbid.support@gmail.com?subject=Seller%20question">Ask us a question</a>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap status-grid">
+    <div class="intro rv">
+      <span class="mono" style="color:var(--pink-deep);display:block;margin-bottom:18px">Launch status</span>
+      <h2>Straight talk on <span class="it">where we are.</span></h2>
+      <p>We'd rather tell you exactly what works today than promise what doesn't. Here's the honest state of play.</p>
+    </div>
+    <ol class="timeline rv">
+      <li class="live"><span class="dot">✓</span><div><h4>Seller applications</h4><p>Sign in and apply — saved and reviewed by our team.</p></div><span class="pill">Open now</span></li>
+      <li class="live"><span class="dot">✓</span><div><h4>Launch list</h4><p>Be first to hear when tickets go on sale.</p></div><span class="pill">Open now</span></li>
+      <li class="live"><span class="dot">✓</span><div><h4>Listing review</h4><p>Submitted tickets are checked for accurate content before browsing.</p></div><span class="pill">Open now</span></li>
+      <li><span class="dot">04</span><div><h4>Payments &amp; payouts</h4><p>Checkout and seller payouts via Stripe Connect.</p></div><span class="pill">In preparation</span></li>
+      <li><span class="dot">05</span><div><h4>Ownership verification</h4><p>Confirming sellers and ticket transfer eligibility.</p></div><span class="pill">In preparation</span></li>
+      <li><span class="dot">06</span><div><h4>Buy now, bids &amp; offers</h4><p>All three ways to deal, live together.</p></div><span class="pill">Coming later</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq-sec" id="faq">
+  <div class="wrap">
+    <div class="head rv"><div><span class="mono">Questions</span><h2>Before the <span class="it">lights go down.</span></h2></div></div>
+    <div class="faq rv">
+      <details><summary>Can I buy tickets today?</summary><p>Not yet. Purchases, bids and offers are switched off while payments and verification are prepared. Join the launch list and we'll let you know when sales open.</p></details>
+      <details><summary>What kinds of tickets will be on Seatbid?</summary><p>All kinds of live events — concerts, sports, theatre, comedy, festivals and more. Buying and selling will open market by market as each one is approved.</p></details>
+      <details><summary>What does it cost to sell?</summary><p>Listing is free. A commission is deducted from your payout only when a sale completes — the <a href="#calc">payout preview</a> shows exactly what you'd receive. Buyers pay no platform fee.</p></details>
+      <details><summary>Does review mean a ticket is verified?</summary><p>No. Today's review checks that listing details — event, venue, section, row, seats and restrictions — are clear and not misleading. Identity and ownership verification are part of the next phase.</p></details>
+      <details><summary>How do I get in touch?</summary><p>Email <a href="mailto:seatbid.support@gmail.com">seatbid.support@gmail.com</a> for support, seller enquiries or general questions. We'll never ask for card details, barcodes or ID documents by email.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="rv">See you<span class="it">out there.</span></h2>
+    <p class="rv">Be first in line when Seatbid opens. One email when it matters — no noise.</p>
+    <div class="cta-row rv" style="margin-top:38px">
+      <a class="btn btn-pink" href="../marketplace/index.html#waitlist">Join the launch list <span class="arrow">→</span></a>
+      <a class="btn btn-line" href="../marketplace/index.html#seller">Apply to sell</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top"><img src="../brand/seatbid-logo.svg" alt="seatbid" width="117" height="32"></a>
+      <p class="tagline">Your seat. Your price.</p>
+    </div>
+    <div><h5>Seatbid</h5><ul><li><a href="#events">Events</a></li><li><a href="#how">How it works</a></li><li><a href="#status">Launch status</a></li><li><a href="../marketplace/index.html#explore">Explore tickets</a></li></ul></div>
+    <div><h5>Help</h5><ul><li><a href="../marketplace/index.html#help">Help centre</a></li><li><a href="../marketplace/index.html#privacy">Privacy &amp; data</a></li><li><a href="mailto:seatbid.support@gmail.com">seatbid.support@gmail.com</a></li></ul></div>
+    <p class="legal">Seatbid is in pre-launch. No payments, binding bids or payouts are enabled. Fees shown are planned pricing. Seller content is subject to review; review does not verify identity or ticket ownership. Official event-feed and identity verification integrations are pending.</p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,parent)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.append(e);return e};
+
+/* ---- venue: seating bowl + switchable centre ---- */
+const svg=document.getElementById('venue-svg'),scenes=document.getElementById('scenes'),tag=document.getElementById('tag');
+const cx=300,cy=230,seats=[];
+const scene=id=>el('g',{class:'scene',id:'s-'+id},scenes);
+
+// concert: stage, sweeping beams, standing crowd
+const sc=scene('concert');
+el('rect',{x:cx-118,y:cy-72,width:236,height:144,rx:10,fill:'#1b1b22'},sc);
+el('polygon',{class:'beam',points:`${cx-70},${cy-50} ${cx-110},${cy+72} ${cx-30},${cy+72}`},sc);
+el('polygon',{class:'beam b2',points:`${cx+70},${cy-50} ${cx+30},${cy+72} ${cx+110},${cy+72}`},sc);
+el('rect',{x:cx-84,y:cy-66,width:168,height:26,rx:5,fill:'#ff4d94'},sc);
+el('rect',{x:cx-84,y:cy-66,width:168,height:4,rx:2,fill:'#faf8fa',opacity:.6},sc);
+const crowd=el('g',{class:'crowd'},sc);
+for(let i=0;i<70;i++){const x=cx-104+(i%14)*16+(Math.floor(i/14)%2)*8,y=cy-22+Math.floor(i/14)*18;const c=el('circle',{cx:x,cy:y,r:3.2},crowd);c.style.animationDelay=(-Math.random()).toFixed(2)+'s'}
+
+// football pitch
+const sf=scene('football');
+el('rect',{x:cx-118,y:cy-72,width:236,height:144,rx:8,fill:'#1d1d24',class:'ln'},sf);
+el('line',{x1:cx,y1:cy-72,x2:cx,y2:cy+72,class:'ln'},sf);
+el('circle',{cx,cy,r:22,class:'ln'},sf);
+el('rect',{x:cx-118,y:cy-30,width:28,height:60,class:'ln'},sf);
+el('rect',{x:cx+90,y:cy-30,width:28,height:60,class:'ln'},sf);
+el('circle',{cx,cy,r:2.5,fill:'#ff4d94'},sf);
+
+// basketball court
+const sb=scene('court');
+el('rect',{x:cx-118,y:cy-72,width:236,height:144,rx:6,fill:'#2a1820',class:'ln'},sb);
+el('line',{x1:cx,y1:cy-72,x2:cx,y2:cy+72,class:'ln'},sb);
+el('circle',{cx,cy,r:20,class:'ln'},sb);
+for(const s of [-1,1]){
+  const bx=cx+s*118;
+  el('rect',{x:s<0?bx:bx-44,y:cy-18,width:44,height:36,fill:'rgba(255,77,148,.25)',class:'ln'},sb);
+  el('path',{d:`M${bx},${cy-58} A62,62 0 0,${s<0?1:0} ${bx},${cy+58}`,class:'ln'},sb);
+}
+
+// theatre: proscenium, curtains, stalls
+const st=scene('theatre');
+el('rect',{x:cx-118,y:cy-72,width:236,height:144,rx:10,fill:'#1b1b22'},st);
+el('path',{d:`M${cx-96},${cy-8} L${cx-96},${cy-58} Q${cx},${cy-86} ${cx+96},${cy-58} L${cx+96},${cy-8} Z`,fill:'#d61f69'},st);
+for(let i=0;i<8;i++){el('rect',{x:cx-96+i*24,y:cy-62,width:10,height:54,fill:'rgba(0,0,0,.22)'},st)}
+el('rect',{x:cx-30,y:cy-56,width:60,height:48,fill:'#1b1b22'},st);
+el('rect',{x:cx-104,y:cy-8,width:208,height:5,rx:2,fill:'#faf8fa',opacity:.55},st);
+for(let r=0;r<3;r++)for(let i=0;i<13;i++)el('rect',{x:cx-90+i*14,y:cy+12+r*16,width:9,height:8,rx:2,fill:'rgba(255,77,148,.45)'},st);
+
+// bowl seats
+const rows='ABCDEFGHJK';
+for(let r=0;r<10;r++){
+  const rx=158+r*12.5+(r>4?9:0), ry=108+r*10+(r>4?8:0);
+  const n=Math.round(2*Math.PI*Math.sqrt((rx*rx+ry*ry)/2)/12.5);
+  let k=0;
+  for(let i=0;i<n;i++){
+    const a=i/n*Math.PI*2, deg=a*180/Math.PI;
+    if(deg%30<2.4||deg%30>27.6)continue;
+    if(Math.abs(deg-90)<9&&r<5)continue;
+    const x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
+    const sec=(r<5?100:200)+Math.floor(deg/30)+1;
+    const s=el('rect',{x:x-3.4,y:y-3.4,width:6.8,height:6.8,rx:2,class:'seat'+(r%2?' alt':'')},svg);
+    s.dataset.info=`${sec}|${rows[r]}|${(++k%24)+1}`;s.dataset.x=x;s.dataset.y=y;
+    seats.push(s);
+  }
+}
+const mine=seats.find(s=>s.dataset.info.startsWith('112|G'))||seats[200];
+mine.classList.add('mine');mine.dataset.info='112|G|7';
+el('rect',{x:+mine.dataset.x-3.4,y:+mine.dataset.y-3.4,width:6.8,height:6.8,rx:2,class:'halo'},svg);
+const place=s=>{tag.style.left=(s.dataset.x/600*100)+'%';tag.style.top=(s.dataset.y/460*100)+'%'};
+
+const MODES={concert:[85,95,110,140,165],football:[60,75,90,110,120],court:[70,95,120,150,185],theatre:[45,55,68,80,95]};
+const NAMES={concert:'Arena concert',football:'Matchday',court:'Tip-off',theatre:'Evening show'};
+let mode='concert',pi=0,hovering=false,auto=true;
+function mineTag(){
+  const [sec,row,seat]=mine.dataset.info.split('|');
+  tag.classList.remove('hover');
+  tag.innerHTML=`<small>${NAMES[mode]} · Sec ${sec} · Row ${row} · Seat ${seat}</small>Your price <span class="price">$${MODES[mode][pi]}</span><span class="cursor"></span>`;
+  place(mine);
+}
+function setMode(m){
+  mode=m;pi=0;
+  document.querySelectorAll('.scene').forEach(g=>g.classList.toggle('on',g.id==='s-'+m));
+  document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+  if(!hovering)mineTag();
+}
+setMode('concert');
+document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>{auto=false;setMode(b.dataset.mode)}));
+const order=Object.keys(MODES);
+if(!reduce){
+  setInterval(()=>{if(!hovering){pi=(pi+1)%5;mineTag()}},1900);
+  setInterval(()=>{if(auto&&!hovering)setMode(order[(order.indexOf(mode)+1)%order.length])},5600);
+  setInterval(()=>{
+    for(let j=0;j<3;j++){
+      const s=seats[Math.random()*seats.length|0];if(s===mine)continue;
+      s.classList.remove('ping');void s.getBBox();s.classList.add('ping');
+      setTimeout(()=>s.classList.remove('ping'),1900);
+    }
+  },240);
+}
+svg.addEventListener('mouseover',e=>{
+  const s=e.target.closest('.seat');if(!s)return;hovering=true;
+  const [sec,row,seat]=s.dataset.info.split('|');
+  tag.classList.add('hover');tag.innerHTML=`<small>Section ${sec}</small>Row ${row} · Seat ${seat}`;place(s);
+});
+svg.addEventListener('mouseleave',()=>{hovering=false;mineTag()});
+const stage=document.getElementById('venue');
+svg.style.transition='transform .5s ease-out';svg.style.transform='perspective(900px) rotateX(14deg)';
+if(!reduce)stage.addEventListener('pointermove',e=>{
+  const b=stage.getBoundingClientRect(),dx=(e.clientX-b.left)/b.width-.5,dy=(e.clientY-b.top)/b.height-.5;
+  svg.style.transform=`perspective(900px) rotateX(${14-dy*8}deg) rotateY(${dx*9}deg)`;
+});
+
+/* ---- marquee ---- */
+const words=['Concerts','Football','Theatre','Festivals','Basketball','Comedy','Rugby','Opera','Tennis','Live music','Motorsport','Musicals'];
+document.getElementById('marquee').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
+
+/* ---- reveal ---- */
+document.documentElement.classList.add('js');
+const reveal=n=>{if(n.classList.contains('in'))return;n.classList.add('in')};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);reveal(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((n,i)=>{n.style.transitionDelay=(i%3)*90+'ms';io.observe(n)});
+addEventListener('scroll',()=>document.querySelectorAll('.rv:not(.in)').forEach(n=>{const r=n.getBoundingClientRect();if(r.top<innerHeight*.92&&r.bottom>0)reveal(n)}),{passive:true});
+
+/* ---- payout calculator ---- */
+const EV={
+  concert:{t:'Arena concert',secL:'Section',sec:'Floor A',row:'12'},
+  sports:{t:'Matchday',secL:'Section',sec:'114',row:'G'},
+  theatre:{t:'Evening show',secL:'Area',sec:'Stalls',row:'F'},
+  comedy:{t:'Comedy night',secL:'Area',sec:'Table',row:'3'}
+};
+const $=id=>document.getElementById(id);
+const price=$('price'),fmt=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+let qty=2,ev='concert';
+function calc(){
+  const p=+price.value,sub=p*qty,com=Math.round(sub*13)/100,e=EV[ev];
+  price.style.setProperty('--p',((p-price.min)/(price.max-price.min)*100)+'%');
+  $('price-out').textContent='$'+p;
+  $('sub').textContent=fmt(sub);$('com').textContent='−'+fmt(com);$('pay').textContent=fmt(sub-com);
+  $('bt-price').textContent='$'+sub.toLocaleString('en-US');
+  $('bt-seats').textContent=qty===1?'7':`7–${6+qty}`;
+  $('bt-event').textContent=e.t;$('bt-sec-l').textContent=e.secL;$('bt-sec').textContent=e.sec;$('bt-row').textContent=e.row;
+}
+const seg=(id,fn)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll(`#${id} button`).forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b);calc();
+}));
+seg('qty',b=>qty=+b.dataset.q);
+seg('etype',b=>ev=b.dataset.e);
+price.addEventListener('input',calc);
+calc();
+})();
+</script>
+</body>
+</html>
