@@ -87,6 +87,8 @@ In the smoke test, `wrangler dev` sometimes answers with a 503 ("Your worker res
 
 ## Next
 
+The auction rules, the anti-sniping decision and its tradeoffs are written up in [`docs/prd-auction-rules.md`](docs/prd-auction-rules.md).
+
 - Fix the two lint errors and add `pnpm lint` to CI.
 - Connect `placeBid` and `closeAuction` to D1, with a row lock or version check on the auction and an idempotency key per bid.
 - Connect a payment provider in test mode. Then extend the smoke test through a test-mode purchase and the order state machine.
