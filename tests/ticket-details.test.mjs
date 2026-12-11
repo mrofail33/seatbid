@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateTicketDetails,prepareTicketListings,seatNumberLabel,adjacencyLabel,groupEvents} from '../public/demo/ticket-details.mjs';
+const valid={admissionType:'Reserved seats',section:'101',row:'5',seatNumbers:'12, 13',quantity:2,together:true,restrictionType:'No restrictions declared',restrictions:''};
+test('reserved listing carries exact seats and explicit adjacency',()=>{const d=validateTicketDetails(valid);assert.deepEqual(d.seatNumbers,['12','13']);assert.equal(seatNumberLabel(d),'12, 13');assert.equal(adjacencyLabel(d),'Seats together')});
+test('seat quantity mismatches and duplicates are rejected',()=>{assert.throws(()=>validateTicketDetails({...valid,seatNumbers:'12'}),/exactly 2/);assert.throws(()=>validateTicketDetails({...valid,seatNumbers:'12, 12'}),/different/);assert.throws(()=>validateTicketDetails({...valid,seatNumbers:'12-13, 14'}),/each seat separately/)});
+test('restricted-view listings require disclosure details',()=>assert.throws(()=>validateTicketDetails({...valid,restrictionType:'Obstructed or partial view'}),/Describe the restriction/));
+test('general admission has unassigned seats instead of invented row numbers',()=>{const d=validateTicketDetails({...valid,admissionType:'General admission',row:'',seatNumbers:''});assert.equal(d.row,'Not assigned');assert.deepEqual(d.seatNumbers,[]);assert.equal(d.together,null);assert.equal(seatNumberLabel(d),'Not assigned')});
+test('legacy seller data stays intact and unknown seats are not invented',()=>{const state={listings:[{id:'own',own:true,section:'101',row:'1',quantity:2},{id:'sample',quantity:2}]};prepareTicketListings(state);assert.equal(seatNumberLabel(state.listings[0]),'Not provided');assert.equal(state.listings[1].seatNumbers.length,2);assert.equal(groupEvents(state.listings).length,2)});
